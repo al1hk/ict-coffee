@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alma — Coffee & Calm</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Italiana&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --void:     #0c0703;
+      --roast:    #1e1008;
+      --mahogany: #3d1e0d;
+      --terra:    #c2673d;
+      --gold:     #c9a96e;
+      --sand:     #e2cebc;
+      --linen:    #f4ede3;
+      --paper:    #faf6f0;
+      --ink:      #1a0f08;
+      --muted:    #8a7060;
+      --rule:     #e0d4c5;
+
+      --f-hero:     'Playfair Display', serif;
+      --f-display:  'Italiana', serif;
+      --f-serif:    'Crimson Pro', serif;
+      --f-sans:     'DM Sans', sans-serif;
+      --f-hand:     'Caveat', cursive;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family: var(--f-sans); background:var(--paper); color:var(--ink); }
+    img  { display:block; width:100%; }
+    a    { text-decoration:none; color:inherit; }
+    ul   { list-style:none; }
+
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:999;
+      pointer-events:none;
+      opacity:.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .fade { opacity:0; animation: fadeUp .7s ease forwards; }
+    .fade-1 { animation-delay:.05s; }
+    .fade-2 { animation-delay:.18s; }
+    .fade-3 { animation-delay:.32s; }
+    .fade-4 { animation-delay:.46s; }
+
+
+    .hand-label {
+      font-family: var(--f-hand);
+      font-size: 1.05rem;
+      color: var(--terra);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .display-heading {
+      font-family: var(--f-display);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: .01em;
+    }
+    .serif-italic {
+      font-family: var(--f-serif);
+      font-style: italic;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .ornament::before,
+    .ornament::after {
+      content:'';
+      flex:1;
+      height:1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      max-width: 80px;
+    }
+
+
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      height:64px;
+      background: rgba(12,7,3,.65);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 0 5%;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .3s, box-shadow .3s;
+    }
+    nav:hover {
+      background: rgba(12,7,3,.8);
+      box-shadow: 0 4px 30px rgba(0,0,0,.25);
+    }
+
+    .nav-brand {
+      font-family: var(--f-hero);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--linen);
+      letter-spacing: .04em;
+    }
+    .nav-brand span {
+      color: var(--terra);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .nav-links { display:flex; gap:32px; }
+    .nav-links a {
+      font-family: var(--f-sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(226,206,188,.5);
+      transition: color .25s;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; right: 50%;
+      height: 1px;
+      background: var(--terra);
+      transition: left .3s ease, right .3s ease;
+    }
+    .nav-links a:hover { color: var(--linen); }
+    .nav-links a:hover::after {
+      left: 0; right: 0;
+    }
+
+
+    #home {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(.45) saturate(.85);
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 45%, rgba(12,7,3,.3) 0%, rgba(12,7,3,.75) 100%),
+        linear-gradient(to top, rgba(12,7,3,.9) 0%, transparent 40%);
+    }
+
+    .hero-center {
+      position: relative; z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      padding: 0 24px;
+    }
+
+    .hero-ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-bottom: 28px;
+      color: var(--gold); font-size: .65rem;
+      letter-spacing: .22em; text-transform: uppercase;
+      font-family: var(--f-sans); font-weight: 500;
+    }
+    .hero-ornament::before,
+    .hero-ornament::after {
+      content: ''; width: 50px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .hero-center h1 {
+      font-family: var(--f-hero);
+      font-size: clamp(3.4rem, 7vw, 6.5rem);
+      font-weight: 700;
+      color: var(--paper);
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+    }
+    .hero-center h1 .italic-line {
+      display: block;
+      font-family: var(--f-hero);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      color: var(--terra);
+      margin-top: 4px;
+      letter-spacing: .01em;
+    }
+
+    .hero-sub {
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--sand);
+      margin: 24px 0 36px;
+      letter-spacing: .03em;
+      opacity: .8;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid var(--terra);
+      color: var(--linen); background: var(--terra);
+      padding: 14px 34px;
+      font-family: var(--f-sans); font-size: .72rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      cursor: pointer; transition: all .3s ease;
+    }
+    .hero-btn:hover {
+      background: transparent;
+      box-shadow: 0 0 30px rgba(194,103,61,.25);
+      transform: translateY(-2px);
+    }
+    .hero-btn i { font-size: .68rem; transition: transform .3s; }
+    .hero-btn:hover i { transform: translateX(4px); }
+
+    .hero-btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(226,206,188,.25);
+      color: var(--sand); background: transparent;
+      padding: 14px 34px;
+      font-family: var(--f-sans); font-size: .72rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      cursor: pointer; transition: all .3s ease;
+    }
+    .hero-btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--linen);
+      transform: translateY(-2px);
+    }
+
+    .hero-info-row {
+      display: flex; justify-content: center; gap: 40px;
+      margin-top: 48px;
+    }
+    .hero-info-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 10px 18px; border-radius: 40px;
+      font-size: .76rem; color: var(--sand);
+      letter-spacing: .04em;
+    }
+    .hero-info-chip i {
+      color: var(--terra); font-size: .72rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll span {
+      font-family: var(--f-sans); font-size: .62rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(226,206,188,.4);
+    }
+    .scroll-line {
+      width: 1px; height: 36px;
+      background: linear-gradient(to bottom, var(--terra), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .3; height: 36px; }
+      50%      { opacity: .8; height: 44px; }
+    }
+
+    .hero-badge-ring {
+      position: absolute; bottom: 60px; right: 5%;
+      width: 100px; height: 100px; z-index: 3;
+    }
+    .hero-badge-ring svg {
+      width: 100%; height: 100%;
+      animation: spinSlow 22s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .hero-badge-center {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-badge-center i { color: var(--terra); font-size: 1.4rem; }
+
+
+    .strip {
+      background: var(--terra);
+      overflow:hidden;
+      white-space:nowrap;
+      padding: 13px 0;
+    }
+    .strip-inner {
+      display:inline-flex; gap:48px;
+      animation: marquee 18s linear infinite;
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .strip-inner span {
+      font-family: var(--f-serif);
+      font-style:italic;
+      font-size:.95rem;
+      color: rgba(255,255,255,.85);
+      letter-spacing:.04em;
+    }
+    .strip-inner .dot { color:rgba(255,255,255,.4); font-style:normal; }
+
+
+    #about {
+      padding: 120px 7%;
+      background: var(--paper);
+      display:grid;
+      grid-template-columns: 5fr 6fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-stack {
+      position:relative;
+      height:560px;
+    }
+    .about-img-main {
+      position:absolute; top:0; left:0; right:0; bottom:60px;
+      overflow:hidden;
+    }
+    .about-img-main img {
+      height:100%;
+      object-fit:cover;
+      filter:brightness(.95) saturate(.95);
+    }
+    .about-img-accent {
+      position:absolute; bottom:0; right:-20px;
+      width:58%;
+      height:200px;
+      overflow:hidden;
+      border:4px solid var(--paper);
+    }
+    .about-img-accent img {
+      height:100%;
+      object-fit:cover;
+    }
+
+    .corner-deco {
+      position:absolute; top:-8px; left:-8px;
+      width:40px; height:40px;
+      border-top:2px solid var(--gold);
+      border-left:2px solid var(--gold);
+    }
+
+    .about-text {}
+    .about-text h2 {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .about-text h2 em {
+      font-family: var(--f-serif);
+      font-style:italic;
+      color: var(--terra);
+    }
+
+    .about-text p {
+      font-size:.9rem;
+      line-height:1.9;
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    .pull-quote {
+      margin: 36px 0;
+      padding: 20px 24px;
+      border-left: 2px solid var(--gold);
+    }
+    .pull-quote p {
+      font-family: var(--f-serif);
+      font-style:italic;
+      font-size:1.15rem;
+      color: var(--mahogany);
+      line-height:1.65;
+      margin:0;
+    }
+
+    .about-stats {
+      display:flex; gap:36px;
+      padding-top:28px;
+      border-top:1px solid var(--rule);
+    }
+    .stat-num {
+      font-family: var(--f-display);
+      font-size:2.6rem;
+      color:var(--mahogany);
+      line-height:1;
+      letter-spacing:.02em;
+    }
+    .stat-label {
+      font-size:.75rem;
+      color:var(--muted);
+      letter-spacing:.06em;
+      margin-top:4px;
+    }
+
+
+    #menu {
+      background: var(--roast);
+      padding: 110px 7%;
+      position:relative;
+      overflow:hidden;
+    }
+
+    #menu::before {
+      content:'M';
+      position:absolute;
+      font-family: var(--f-display);
+      font-size:40vw;
+      color:rgba(255,255,255,.015);
+      top:-10%; right:-5%;
+      line-height:1;
+      pointer-events:none;
+      user-select:none;
+    }
+
+    .menu-header {
+      display:flex; align-items:flex-end; justify-content:space-between;
+      margin-bottom:64px;
+      padding-bottom:28px;
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .menu-header h2 {
+      font-size:clamp(2.4rem,4.5vw,3.8rem);
+      color:#f4ede3;
+    }
+    .menu-header h2 em {
+      font-family:var(--f-serif); font-style:italic; color:var(--terra);
+    }
+    .menu-header-right {
+      text-align:right;
+    }
+    .menu-header-right .hand-label { color:var(--sand); }
+    .menu-season {
+      font-family:var(--f-serif);
+      font-style:italic;
+      font-size:.88rem;
+      color:#5a4030;
+      margin-top:4px;
+    }
+
+    .menu-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1px;
+      background:rgba(255,255,255,.05);
+    }
+
+    .menu-item {
+      background:var(--roast);
+      display:flex;
+      gap:22px;
+      padding:32px 28px;
+      transition:background .22s;
+    }
+    .menu-item:hover { background:rgba(255,255,255,.025); }
+
+    .menu-img {
+      width:80px; height:80px; flex-shrink:0;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid var(--mahogany);
+    }
+    .menu-img img { width:100%; height:100%; object-fit:cover; }
+
+    .menu-info { flex:1; }
+    .menu-name-row {
+      display:flex; justify-content:space-between; align-items:baseline;
+      margin-bottom:6px;
+    }
+    .menu-name {
+      font-family:var(--f-serif);
+      font-size:1.18rem;
+      font-weight:600;
+      color:#f0e6d8;
+    }
+    .menu-price {
+      font-family:var(--f-display);
+      font-size:1.15rem;
+      color:var(--terra);
+      letter-spacing:.04em;
+    }
+    .menu-desc {
+      font-size:.8rem;
+      color:#6a5040;
+      line-height:1.65;
+    }
+    .menu-tag {
+      display:inline-block;
+      margin-top:8px;
+      font-family:var(--f-hand);
+      font-size:.8rem;
+      color:var(--gold);
+    }
+
+
+    #gallery {
+      background: var(--paper);
+      padding: 140px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 0 5%;
+    }
+    .gallery-header h2 {
+      font-family: var(--f-hero);
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--void);
+      margin-bottom: 10px;
+    }
+    .gallery-header h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terra);
+    }
+    .gallery-header p {
+      color: var(--muted);
+      max-width: 500px;
+      margin: 16px auto 0;
+      line-height: 1.6;
+    }
+
+    .accordion-container {
+      display: flex;
+      width: 100%;
+      height: 600px;
+      max-width: 1600px;
+      margin: 0 auto;
+      gap: 12px;
+      padding: 0 2%;
+    }
+
+    .acc-panel {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s;
+      cursor: pointer;
+      filter: grayscale(30%) brightness(0.85);
+      box-shadow: 0 20px 40px rgba(12,7,3,0.1);
+    }
+
+    .acc-panel:hover {
+      flex: 3;
+      filter: grayscale(0%) brightness(1);
+    }
+
+    .acc-panel img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .acc-panel:hover img {
+      transform: scale(1.05);
+    }
+
+    .acc-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 50px 30px 40px;
+      background: linear-gradient(to top, rgba(12,7,3,0.9), transparent);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+      color: var(--linen);
+      pointer-events: none;
+    }
+
+    .acc-panel:hover .acc-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .acc-content h3 {
+      font-family: var(--f-hero);
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .acc-content p {
+      font-family: var(--f-sans);
+      font-size: 0.95rem;
+      color: var(--sand);
+      line-height: 1.5;
+    }
+
+
+    #testimonials {
+      background: linear-gradient(168deg, var(--paper) 0%, #efe4d6 50%, var(--linen) 100%);
+      padding: 110px 7%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #testimonials::before {
+      content: '';
+      position: absolute;
+      width: 380px; height: 380px;
+      top: -60px; right: -80px;
+      background: radial-gradient(circle, rgba(201,169,110,.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: orbDrift 10s ease-in-out infinite alternate;
+    }
+    #testimonials::after {
+      content: '';
+      position: absolute;
+      width: 280px; height: 280px;
+      bottom: -40px; left: -60px;
+      background: radial-gradient(circle, rgba(194,103,61,.1) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: orbDrift 12s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes orbDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(20px, -15px) scale(1.1); }
+    }
+
+    .reviews-header { text-align:center; margin-bottom:60px; position:relative; z-index:1; }
+    .reviews-header h2 { font-size:clamp(2rem,3.5vw,3rem); color:var(--ink); }
+    .reviews-header h2 em { font-family:var(--f-serif); font-style:italic; color:var(--terra); }
+
+    .reviews-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-card {
+      background: rgba(244,237,227,.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 42px 32px 36px;
+      position: relative;
+      border: 1px solid rgba(224,212,197,.45);
+      border-bottom: 3px solid var(--terra);
+      border-radius: 8px;
+      transition: transform .4s cubic-bezier(.22,.61,.36,1), box-shadow .4s ease, border-color .3s;
+    }
+    .review-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 56px rgba(26,15,8,.14), 0 8px 20px rgba(194,103,61,.1);
+      border-color: rgba(224,212,197,.3);
+    }
+    .review-card:nth-child(2) { transition-delay: .05s; }
+    .review-card:nth-child(3) { transition-delay: .1s; }
+
+    .big-quote {
+      font-family:var(--f-display);
+      font-size:6rem;
+      line-height:.5;
+      color: rgba(194,103,61,.1);
+      position:absolute;
+      top:24px; left:20px;
+      pointer-events:none;
+      transition: color .3s;
+    }
+    .review-card:hover .big-quote {
+      color: rgba(194,103,61,.18);
+    }
+
+    .review-text {
+      font-family:var(--f-serif);
+      font-style:italic;
+      font-size:.98rem;
+      line-height:1.85;
+      color:#5a4030;
+      padding-top:36px;
+      margin-bottom:28px;
+    }
+
+    .review-divider {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--terra), var(--gold));
+      margin-bottom: 20px;
+      opacity: .5;
+      transition: width .3s, opacity .3s;
+    }
+    .review-card:hover .review-divider {
+      width: 60px;
+      opacity: .8;
+    }
+
+    .reviewer {
+      display:flex; align-items:center; gap:14px;
+    }
+    .reviewer-avatar {
+      width:44px; height:44px; border-radius:50%; object-fit:cover;
+      border:2px solid var(--rule);
+      transition: border-color .3s, transform .3s;
+    }
+    .review-card:hover .reviewer-avatar {
+      border-color: var(--terra);
+      transform: scale(1.08);
+    }
+    .reviewer-name { font-size:.85rem; font-weight:500; color:var(--ink); }
+    .reviewer-role { font-size:.74rem; color:var(--muted); }
+    .reviewer-stars {
+      margin-left:auto;
+      color:#c4862b;
+      letter-spacing:1px;
+      font-size:.85rem;
+      position: relative;
+    }
+    .reviewer-stars::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(120deg, transparent 30%, rgba(196,134,43,.3) 50%, transparent 70%);
+      animation: starShimmer 4s ease-in-out infinite;
+    }
+    @keyframes starShimmer {
+      0%, 100% { left: -100%; }
+      50%      { left: 100%; }
+    }
+
+
+    #contact {
+      background:var(--void);
+      padding:110px 7%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:90px;
+      align-items:start;
+      position:relative;
+      overflow:hidden;
+    }
+
+    #contact::after {
+      content:'HELLO';
+      position:absolute;
+      font-family:var(--f-display);
+      font-size:22vw;
+      color:rgba(255,255,255,.018);
+      bottom:-4%; left:0;
+      pointer-events:none;
+      user-select:none;
+      line-height:1;
+    }
+
+    .contact-heading h2 {
+      font-family: var(--f-hero);
+      font-size:clamp(2.4rem,4vw,3.8rem);
+      font-weight: 700;
+      color:var(--linen);
+      margin-bottom:20px;
+      letter-spacing: -.01em;
+    }
+    .contact-heading h2 em {
+      font-family: var(--f-hero);
+      font-style:italic;
+      font-weight: 400;
+      color:var(--terra);
+    }
+    .contact-heading p {
+      font-size:.88rem;
+      line-height:1.85;
+      color:#6a5040;
+      max-width:340px;
+      margin-bottom:40px;
+    }
+
+    .contact-detail {
+      display:flex; align-items:flex-start; gap:16px;
+      margin-bottom:20px;
+    }
+    .c-icon {
+      width:34px; height:34px; flex-shrink:0;
+      border:1px solid #2e1a10;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--terra); font-size:.75rem;
+    }
+    .c-text-label { font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#4a3020; }
+    .c-text-val   { font-size:.85rem; color:#9a8070; line-height:1.5; }
+
+    .contact-form { display:flex; flex-direction:column; gap:18px; }
+
+    .field {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .field.full { grid-template-columns:1fr; }
+
+    .fg label {
+      display:block;
+      font-size:.68rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#4a3020;
+      margin-bottom:7px;
+      font-weight:500;
+    }
+    .fg input,
+    .fg textarea {
+      width:100%;
+      background:rgba(255,255,255,.03);
+      border:1px solid #231208;
+      border-bottom:1px solid #3e2010;
+      color:#c0a888;
+      font-family:var(--f-sans);
+      font-size:.88rem;
+      padding:12px 14px;
+      outline:none;
+      transition:border-color .2s;
+    }
+    .fg input::placeholder,
+    .fg textarea::placeholder { color:#3a2010; }
+    .fg input:focus,
+    .fg textarea:focus { border-bottom-color:var(--terra); }
+    .fg textarea { height:116px; resize:vertical; }
+
+    .submit-btn {
+      align-self:flex-start;
+      display:inline-flex; align-items:center; gap:10px;
+      background:var(--terra);
+      color:#fff;
+      border:none;
+      padding:13px 34px;
+      font-family:var(--f-sans);
+      font-size:.72rem;
+      font-weight:500;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:background .25s, transform .2s;
+    }
+    .submit-btn:hover { background:#a8522a; transform:translateY(-2px); }
+
+
+    footer {
+      background:var(--void);
+      border-top:1px solid #130b04;
+      padding:26px 7%;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:12px;
+    }
+    .footer-brand {
+      font-family:var(--f-display);
+      font-size:1.2rem;
+      color:#2e1a10;
+      letter-spacing:.06em;
+    }
+    footer .copy {
+      font-size:.74rem;
+      color:#3a2010;
+      letter-spacing:.06em;
+    }
+    .footer-socials { display:flex; gap:14px; }
+    .footer-socials a {
+      color:#3a2010;
+      font-size:.88rem;
+      transition:color .2s;
+    }
+    .footer-socials a:hover { color:var(--terra); }
+
+
+    @media (max-width:960px) {
+      .hero-badge-ring { display:none; }
+      .hero-info-row { gap:20px; }
+      .hero-info-chip { padding:8px 14px; font-size:.7rem; }
+
+      #about { grid-template-columns:1fr; gap:60px; }
+      .about-image-stack { height:380px; }
+      .about-img-accent  { right:0; }
+
+      .menu-grid { grid-template-columns:1fr; }
+
+      .accordion-container { flex-direction: column; height: 800px; padding: 0 5%; gap: 16px; }
+      .acc-panel { flex: 1; }
+      .acc-panel:hover { flex: 2; }
+      .acc-content { opacity: 1; transform: none; padding: 30px 20px 20px; background: linear-gradient(to top, rgba(12,7,3,0.9), rgba(12,7,3,0.5), transparent); }
+
+      .reviews-grid { grid-template-columns:1fr; max-width:440px; margin:0 auto; }
+      #contact { grid-template-columns:1fr; gap:54px; }
+    }
+
+    @media (max-width:600px) {
+      nav { padding:0 4%; }
+      .nav-links { gap:18px; }
+
+      #about, #menu, #gallery, #testimonials, #contact { padding:70px 5%; }
+
+      .hero-center h1 { font-size:clamp(2.6rem,10vw,4rem); }
+      .hero-center h1 .italic-line { font-size:clamp(2rem,8vw,3.2rem); }
+      .hero-actions { flex-direction:column; gap:14px; }
+      .hero-info-row { flex-direction:column; gap:12px; align-items:center; }
+
+      .accordion-container { height: 600px; }
+
+      .field { grid-template-columns:1fr; }
+
+      .menu-header { flex-direction:column; align-items:flex-start; gap:14px; }
+      .menu-header-right { text-align:left; }
+      .gallery-top { flex-direction:column; align-items:flex-start; gap:10px; }
+      .gallery-note { text-align:left; max-width:100%; }
+
+      footer { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Alma <span>·</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<section id="home">
+
+  <div class="hero-bg">
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      poster="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=85"
+      src="video.mp4"
+    ></video>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-center">
+    <div class="hero-ornament fade fade-1">est. 2018</div>
+
+    <h1 class="display-heading fade fade-2">
+      Fresh Coffee<br>
+      <span class="italic-line">Every Morning</span>
+    </h1>
+
+    <p class="hero-sub fade fade-3">
+      Where your day finds its rhythm — crafted for people who care.
+    </p>
+
+    <div class="hero-actions fade fade-4">
+      <a href="#menu" class="hero-btn">
+        Explore Menu <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <a href="#about" class="hero-btn-ghost">
+        Our Story
+      </a>
+    </div>
+
+    <div class="hero-info-row fade fade-4">
+      <div class="hero-info-chip">
+        <i class="fa-solid fa-clock"></i> Open 7am – 8pm
+      </div>
+      <div class="hero-info-chip">
+        <i class="fa-solid fa-location-dot"></i> Downtown New York
+      </div>
+      <div class="hero-info-chip">
+        <i class="fa-solid fa-star"></i> 4.9 Rating
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-badge-ring">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="circle-path"
+          d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"/>
+      </defs>
+      <text fill="rgba(226,206,188,.35)" font-size="10.5" font-family="DM Sans, sans-serif"
+            letter-spacing="4.2">
+        <textPath href="#circle-path">SPECIALTY COFFEE · EST. 2018 · </textPath>
+      </text>
+    </svg>
+    <div class="hero-badge-center">
+      <i class="fa-solid fa-mug-hot"></i>
+    </div>
+  </div>
+
+</section>
+
+
+<div class="strip">
+  <div class="strip-inner">
+    <span>Specialty Coffee</span><span class="dot">·</span>
+    <span>Single Origin Beans</span><span class="dot">·</span>
+    <span>House Roasted</span><span class="dot">·</span>
+    <span>Made with Love</span><span class="dot">·</span>
+    <span>Downtown New York</span><span class="dot">·</span>
+    <span>Specialty Coffee</span><span class="dot">·</span>
+    <span>Single Origin Beans</span><span class="dot">·</span>
+    <span>House Roasted</span><span class="dot">·</span>
+    <span>Made with Love</span><span class="dot">·</span>
+    <span>Downtown New York</span><span class="dot">·</span>
+  </div>
+</div>
+
+
+<section id="about">
+
+  <div class="about-image-stack">
+    <div class="corner-deco"></div>
+    <div class="about-img-main">
+      <img
+        src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=700&q=80"
+        alt="Café interior"
+      />
+    </div>
+    <div class="about-img-accent">
+      <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80"
+        alt="Latte art"
+      />
+    </div>
+  </div>
+
+  <div class="about-text">
+    <span class="hand-label">our story</span>
+    <div class="ornament">since 2018</div>
+    <h2 class="display-heading">
+      A Small Café<br>with a <em>Real Soul</em>
+    </h2>
+
+    <p>
+      Alma started in 2018 in a tiny corner space on Birch Street.
+      Four tables, a second-hand espresso machine, and a lot of hope.
+      Six years later the tables are still small — but the community
+      around them has grown beyond what we imagined.
+    </p>
+
+    <div class="pull-quote">
+      <p>"Every cup is a small act of care for someone's day."</p>
+    </div>
+
+    <p>
+      Every bean is sourced from independent farms and roasted
+      in-house each week. We don't do shortcuts. Just really
+      good coffee, and an honest place to enjoy it.
+    </p>
+
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Years open</div>
+      </div>
+      <div>
+        <div class="stat-num">12k+</div>
+        <div class="stat-label">Cups served</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Bean origins</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<section id="menu">
+
+  <div class="menu-header">
+    <div>
+      <span class="hand-label">what we brew</span>
+      <h2 class="display-heading">
+        Our <em>Popular</em> Picks
+      </h2>
+    </div>
+    <div class="menu-header-right">
+      <span class="hand-label">seasonal selection</span>
+      <p class="menu-season">All drinks available hot or iced</p>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-item">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=200&q=80" alt="Espresso"/>
+      </div>
+      <div class="menu-info">
+        <div class="menu-name-row">
+          <span class="menu-name">Classic Espresso</span>
+          <span class="menu-price">$3.50</span>
+        </div>
+        <p class="menu-desc">Bold, concentrated, no frills. The purest cup we make.</p>
+        <span class="menu-tag">☕ Best seller</span>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=200&q=80" alt="Latte"/>
+      </div>
+      <div class="menu-info">
+        <div class="menu-name-row">
+          <span class="menu-name">Creamy Latte</span>
+          <span class="menu-price">$4.50</span>
+        </div>
+        <p class="menu-desc">Smooth espresso, steamed milk, and a thin layer of foam.</p>
+        <span class="menu-tag">🥛 Customer favourite</span>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&q=80" alt="Iced Caramel"/>
+      </div>
+      <div class="menu-info">
+        <div class="menu-name-row">
+          <span class="menu-name">Iced Caramel</span>
+          <span class="menu-price">$5.00</span>
+        </div>
+        <p class="menu-desc">Cold brew over crushed ice with a house caramel drizzle.</p>
+        <span class="menu-tag">🌿 Seasonal pick</span>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <div class="menu-img">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=200&q=80" alt="Cappuccino"/>
+      </div>
+      <div class="menu-info">
+        <div class="menu-name-row">
+          <span class="menu-name">Cappuccino</span>
+          <span class="menu-price">$4.00</span>
+        </div>
+        <p class="menu-desc">Equal thirds — espresso, milk, dry foam. Done right.</p>
+        <span class="menu-tag">🤍 Staff favourite</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="hand-label">a peek inside</span>
+    <h2>Our <em>Sanctuary</em></h2>
+    <p>A space designed for slow mornings and deep conversations. Every corner is crafted to bring you comfort and calm.</p>
+  </div>
+
+  <div class="accordion-container">
+    <div class="acc-panel">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=85" alt="Main interior">
+      <div class="acc-content">
+        <h3>The Main Hall</h3>
+        <p>Warm light and the aroma of fresh beans.</p>
+      </div>
+    </div>
+    <div class="acc-panel">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=80" alt="Barista at work">
+      <div class="acc-content">
+        <h3>Craft & Care</h3>
+        <p>Every cup hand-pulled with precision.</p>
+      </div>
+    </div>
+    <div class="acc-panel">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=900&q=80" alt="Corner seat">
+      <div class="acc-content">
+        <h3>Quiet Corners</h3>
+        <p>A nook for books and slow Saturdays.</p>
+      </div>
+    </div>
+    <div class="acc-panel">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=900&q=80" alt="Coffee beans">
+      <div class="acc-content">
+        <h3>House Roasted</h3>
+        <p>Single-origin beans roasted daily.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="testimonials">
+  <div class="reviews-header">
+    <span class="hand-label" style="display:block">what people say</span>
+    <div class="ornament">honest words</div>
+    <h2 class="display-heading">Customer <em>Reviews</em></h2>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="big-quote">"</div>
+      <p class="review-text">
+        Honestly the best latte I've had in this city. The vibe is so cozy and
+        the staff remember your name after the second visit.
+        I keep coming back every weekend.
+      </p>
+      <div class="review-divider"></div>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/80?img=47" alt="Sarah K."/>
+        <div>
+          <div class="reviewer-name">Sarah K.</div>
+          <div class="reviewer-role">Regular customer</div>
+        </div>
+        <div class="reviewer-stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="big-quote">"</div>
+      <p class="review-text">
+        Perfect work-from-café spot. Reliable Wi-Fi, great iced coffee,
+        never too loud. It's basically my second office now,
+        and honestly I prefer it.
+      </p>
+      <div class="review-divider"></div>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/80?img=12" alt="James T."/>
+        <div>
+          <div class="reviewer-name">James T.</div>
+          <div class="reviewer-role">Freelancer</div>
+        </div>
+        <div class="reviewer-stars">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="big-quote">"</div>
+      <p class="review-text">
+        The cappuccino here has the right balance — not too milky,
+        not too strong. I've been to cafés twice the price that
+        didn't come close. This place is genuinely special.
+      </p>
+      <div class="review-divider"></div>
+      <div class="reviewer">
+        <img class="reviewer-avatar" src="https://i.pravatar.cc/80?img=31" alt="Maria L."/>
+        <div>
+          <div class="reviewer-name">Maria L.</div>
+          <div class="reviewer-role">Food blogger</div>
+        </div>
+        <div class="reviewer-stars">★★★★☆</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="contact">
+
+  <div class="contact-heading">
+    <span class="hand-label">get in touch</span>
+    <div class="ornament" style="--gold:#3a2010">visit us</div>
+    <h2 class="display-heading">Come Say <em>Hello</em></h2>
+    <p>
+      Have a question, a catering request, or just want to
+      say something kind? We read everything and reply within a day.
+    </p>
+
+    <div class="contact-detail">
+      <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div>
+        <div class="c-text-label">Address</div>
+        <div class="c-text-val">24 Birch Street, Downtown<br>New York, NY 10001</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+      <div>
+        <div class="c-text-label">Phone</div>
+        <div class="c-text-val">+1 (212) 555-0184</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+      <div>
+        <div class="c-text-label">Email</div>
+        <div class="c-text-val">hello@almacoffee.com</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+      <div>
+        <div class="c-text-label">Hours</div>
+        <div class="c-text-val">Mon–Fri 7am–8pm &nbsp;·&nbsp; Sat–Sun 8am–6pm</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="field">
+      <div class="fg">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="e.g. Ali"/>
+      </div>
+      <div class="fg">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" placeholder="e.g. Hassan"/>
+      </div>
+    </div>
+    <div class="field full">
+      <div class="fg">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@email.com"/>
+      </div>
+    </div>
+    <div class="field full">
+      <div class="fg">
+        <label for="msg">Your Message</label>
+        <textarea id="msg" placeholder="What's on your mind?"></textarea>
+      </div>
+    </div>
+    <button class="submit-btn">
+      Send Message <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+
+</section>
+
+
+<footer>
+  <div class="footer-brand">Alma ·</div>
+  <p class="copy">© 2024 Alma Coffee &nbsp;—&nbsp; All rights reserved</p>
+  <div class="footer-socials">
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+</footer>
+
+</body>
+</html>
